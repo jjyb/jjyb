@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XVI Años Shayna Sofia</title>
+    <style>
+        * {margin:0; padding:0; box-sizing:border-box;}
+        
+        body {
+            background: linear-gradient(135deg, #0f051a 0%, #2b0f47 25%, #1a0a2e 50%, #3d1a5c 75%, #0f051a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height:100vh;
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            text-align:center;
+            padding:30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Canvas de confeti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Estrellas fugaces */
+        .shooting-star {
+            position: fixed;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            animation: shooting 3s linear infinite;
+            opacity: 0;
+            z-index: 2;
+        }
+
+        @keyframes shooting {
+            0% {
+                transform: translateX(-100px) translateY(-100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Partículas modernas */
+        .particle-modern {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50%;
+            animation: modernFloat 8s infinite ease-in-out;
+            box-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4;
+            z-index: 1;
+        }
+
+        @keyframes modernFloat {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(90vh) translateX(20px) scale(1);
+                opacity: 1;
+            }
+            90% {
+                transform: translateY(10vh) translateX(-20px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Animaciones de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+            }
+            50% { 
+                text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4, 0 0 60px #ff1493, 0 0 80px #ff1493;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255,105,180,0.5);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 6px 30px rgba(255,105,180,0.8);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #fff;
+            margin:20px 0;
+            animation: fadeInUp 1s ease-out 0.3s both, glow 2s ease-in-out infinite;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f8c8e8, #ff69b4, #f8c8e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+            color:#ff69b4;
+            font-weight:normal;
+            animation: fadeInUp 1s ease-out both;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            color:#ff69b4;
+            margin-bottom:30px;
+            animation: fadeInUp 1s ease-out 0.5s both, glow 2s ease-in-out infinite 0.5s;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .caja {
+            background: rgba(255,255,255,0.1);
+            border-radius:20px;
+            padding:30px;
+            margin:30px auto;
+            max-width:600px;
+            border:2px solid rgba(255,105,180,0.6);
+            backdrop-filter: blur(15px);
+            animation: fadeInUp 1s ease-out both;
+            box-shadow: 0 10px 40px rgba(255,105,180,0.3), inset 0 0 20px rgba(255,105,180,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .caja::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #ff69b4);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .caja:hover::before {
+            opacity: 0.3;
+        }
+
+        .caja:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 60px rgba(255,105,180,0.5);
+            border-color: #ff69b4;
+        }
+
+        .caja:nth-of-type(1) { animation-delay: 0.7s; }
+        .caja:nth-of-type(2) { animation-delay: 0.9s; }
+        .caja:nth-of-type(3) { animation-delay: 1.1s; }
+
+        .contador {
+            font-size:1.6rem;
+            font-weight:bold;
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .contador > span {
+            background: linear-gradient(135deg, rgba(255,105,180,0.3), rgba(255,20,147,0.2));
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,105,180,0.6);
+            min-width: 90px;
+            box-shadow: 0 5px 20px rgba(255,105,180,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contador > span:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(255,105,180,0.5);
+        }
+
+        .boton-wsp {
+            display:inline-block;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color:white;
+            font-weight:bold;
+            padding:18px 45px;
+            border-radius:50px;
+            text-decoration:none;
+            margin-top:20px;
+            box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+            transition: all 0.4s ease;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .boton-wsp::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .boton-wsp:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .boton-wsp:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(37,211,102,0.7);
+        }
+
+        #btnMusica {
+            position:fixed;
+            top:20px;
+            right:20px;
+            width:60px; 
+            height:60px;
+            border-radius:50%;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border:3px solid rgba(255,255,255,0.3);
+            color:white;
+            font-size:28px;
+            cursor:pointer;
+            z-index:999;
+            box-shadow: 0 6px 25px rgba(255,105,180,0.6);
+            transition: all 0.3s ease;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        #btnMusica:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 8px 35px rgba(255,105,180,0.9);
+        }
+
+        p {
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .info-emoji {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .destello {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white, 0 0 20px white, 0 0 30px white;
+            animation: destello 3s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes destello {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Audio funcional -->
+    <audio id="musica" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <!-- Botón control música -->
+    <button id="btnMusica">🎵</button>
+
+    <!-- Contenido principal -->
+    <h2>¡Estás invitado(a) a celebrar los</h2>
+    <h1>XVI Años</h1>
+    <h3>Shayna Sofia</h3>
+
+    <p style="font-size:1.3rem; margin-bottom:20px; font-weight: bold;">
+        Será una noche de luces, colores, emociones sin límites y pura diversión 🎇🎉
+    </p>
+
+    <div class="caja">
+        <h4 style="font-size:1.6rem; color:#f8c8e8; margin-bottom:20px; font-weight: bold;">Cuenta regresiva ✨</h4>
+        <div class="contador">
+            <span><span id="dias">00</span> días</span>
+            <span><span id="horas">00</span> h</span>
+            <span><span id="min">00</span> min</span>
+            <span><span id="seg">00</span> seg</span>
+        </div>
+    </div>
+
+    <div class="caja">
+        <div class="info-emoji">📅 🕕</div>
+        <p style="font-size:1.4rem; margin:10px 0; font-weight: bold;">Sábado 08 de agosto de 2026</p>
+        <p style="font-size:1.4rem; margin:10px 0; font-weight: bold;">6:00 p. m.</p>
+    </div>
+
+    <div class="caja">
+        <p style="font-size:1.2rem; margin-bottom:20px;">📢 Confirma tu asistencia para contar con tu presencia ⭐️</p>
+        <a href="https://wa.me/51986174297?text=Hola! Confirmo mi asistencia a la fiesta de XVI años de Shayna Sofia 🎉" target="_blank" class="boton-wsp">
+            💬 Confirmar por WhatsApp
+        </a>
+    </div>
+
+    <p style="font-size:1.2rem; font-style:italic; margin-top:25px; font-weight: bold;">
+        ¡Te esperamos para compartir una noche mágica e inolvidable! ✨🎉
+    </p>
+
+    <script>
+        // Configurar canvas de confeti
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Crear partículas de confeti
+        const confetti = [];
+        const colors = ['#ff69b4', '#ff1493', '#f8c8e8', '#ffffff', '#ffd700'];
+
+        for (let i = 0; i < 50; i++) {
+            confetti.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 8 + 4,
+                speedY: Math.random() * 3 + 1,
+                speedX: Math.random() * 2 - 1,
+                rotation: Math.random() * 360,
+                rotationSpeed: Math.random() * 6 - 3,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            confetti.forEach(piece => {
+                ctx.save();
+                ctx.translate(piece.x, piece.y);
+                ctx.rotate(piece.rotation * Math.PI / 180);
+                ctx.fillStyle = piece.color;
+                ctx.fillRect(-piece.size/2, -piece.size/2, piece.size, piece.size * 0.6);
+                ctx.restore();
+
+                piece.y += piece.speedY;
+                piece.x += piece.speedX;
+                piece.rotation += piece.rotationSpeed;
+
+                if (piece.y > canvas.height) {
+                    piece.y = -10;
+                    piece.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        animateConfetti();
+
+        // Crear estrellas fugaces
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.top = Math.random() * 50 + '%';
+            star.style.left = '-200px';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, 5000);
+        }
+
+        setInterval(createShootingStar, 3000);
+
+        // Crear partículas modernas
+        function createModernParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle-modern';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 10000);
+        }
+
+        setInterval(createModernParticle, 800);
+
+        // Crear destellos
+        function createDestello() {
+            const destello = document.createElement('div');
+            destello.className = 'destello';
+            destello.style.left = Math.random() * 100 + '%';
+            destello.style.top = Math.random() * 100 + '%';
+            destello.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(destello);
+
+            setTimeout(() => {
+                destello.remove();
+            }, 4000);
+        }
+
+        setInterval(createDestello, 500);
+
+        // Control de música
+        const audio = document.getElementById('musica');
+        const btnMusica = document.getElementById('btnMusica');
+        let reproduciendo = false;
+
+        btnMusica.onclick = () => {
+            if(reproduciendo){
+                audio.pause();
+                btnMusica.textContent = "🎵";
+                btnMusica.style.background = "linear-gradient(135deg, #666, #333)";
+            } else {
+                audio.play().then(() => {
+                    btnMusica.textContent = "🔊";
+                    btnMusica.style.background = "linear-gradient(135deg, #ff69b4, #ff1493)";
+                }).catch(() => {
+                    alert("Toca cualquier parte de la pantalla primero, luego pulsa el botón de música");
+                });
+            }
+            reproduciendo = !reproduciendo;
+        };
+
+        // Contador regresivo
+        const fechaEvento = new Date("August 8, 2026 18:00:00").getTime();
+        setInterval(() => {
+            const ahora = Date.now();
+            const diferencia = fechaEvento - ahora;
+
+            if(diferencia < 0){
+                document.querySelector('.contador').innerHTML = "<span style='color:#ff69b4; font-size:1.8rem; font-weight: bold;'>¡Llegó el gran día! 🥳</span>";
+                return;
+            }
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').textContent = dias.toString().padStart(2,'0');
+            document.getElementById('horas').textContent = horas.toString().padStart(2,'0');
+            document.getElementById('min').textContent = minutos.toString().padStart(2,'0');
+            document.getElementById('seg').textContent = segundos.toString().padStart(2,'0');
+        }, 1000);
+    </script>
+
+</body>
+</html>
